@@ -89,8 +89,8 @@ export const translations = {
           title: "AWS Certified Cloud Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-cloud-practitioner.png",
-          status: "in-progress",
-          statusLabel: "En proceso"
+          status: "completed",
+          statusLabel: "Certificado Oficial"
         }
       ]
     },
@@ -321,7 +321,7 @@ export const translations = {
         education: "Educación y Certificaciones",
         extraCertifications: "Certificaciones"
       },
-      summaryParagraph: "Ingeniero de Sistemas y Desarrollador Backend / Full Stack con más de 2 años de experiencia en arquitecturas escalables y desacopladas. Especializado en el ecosistema backend con Java (Spring Boot, Arquitectura Hexagonal), .NET Core y Python (Django), junto al desarrollo frontend modular (React, Next.js, Microfrontends). Experiencia probada en pruebas automatizadas (xUnit, Moq), orquestación de Agentes de IA con LangGraph y flujos modernos de ingeniería asistidos por IA.",
+      summaryParagraph: "Ingeniero de Sistemas y Desarrollador Backend / Full Stack con más de 2 años de experiencia en arquitecturas escalables y desacopladas. Especializado en el ecosistema backend con Java (Spring Boot, Arquitectura Hexagonal), .NET Core y Python (Django), junto al desarrollo frontend modular (React, Next.js, Microfrontends). Experiencia probada en pruebas automatizadas (xUnit, Moq), desarrollo de servidores MCP (Model Context Protocol) y orquestación de Agentes de IA con LangGraph.",
       experienceList: [
         {
           company: "TANNUA",
@@ -329,6 +329,7 @@ export const translations = {
           date: "Nov. 2025 — Presente",
           bullets: [
             "Diseñé e implementé microservicios bajo Arquitectura Hexagonal en Java (Spring Boot) y servicios backend en .NET Core (C#), aplicando JPA/Hibernate, Entity Framework Core y funciones SQL directas, garantizando cobertura con pruebas unitarias y de integración mediante JUnit 5, Mockito, xUnit y Moq.",
+            "Desarrollé servidores e integraciones bajo el protocolo Model Context Protocol (MCP) conectando sistemas core con clientes de IA (ChatGPT, Claude), permitiendo a los clientes controlar, configurar y automatizar flujos del sistema mediante lenguaje natural.",
             "Participé en el desarrollo de un Agente de IA Conversacional orquestando flujos de estados complejos con Python y LangGraph, integrando validación predictiva de comprobantes bancarios mediante modelos de Azure Document Intelligence (OCR).",
             "Implementé la integración de interfaces modulares mediante Microfrontends, canales en tiempo real con WebSockets y pipelines CI/CD automatizados con Docker en Azure DevOps."
           ]
@@ -371,11 +372,11 @@ export const translations = {
         front: "Frontend",
         frontVal: "React, Next.js, Microfrontends, Tailwind CSS, Flutter.",
         infra: "Cloud, IA & DevOps",
-        infraVal: "AWS (Certified AI Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
+        infraVal: "AWS (Certified AI & Cloud Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
         db: "Bases de Datos",
         dbVal: "PostgreSQL, MongoDB (NoSQL), MySQL, SQL Server, SQLite.",
         apis: "Herramientas & AI Tooling",
-        apisVal: "Antigravity, Cursor, Claude Code, Git, GitHub, Postman, Power BI, Salesforce Shield (Apex).",
+        apisVal: "MCP (Model Context Protocol), Antigravity, Cursor, Claude Code, Git, GitHub, Postman, Power BI, Salesforce Shield (Apex).",
         languages: "Idiomas",
         languagesVal: "Español (Nativo), Inglés (B2 Intermedio Profesional - Certificado EF SET)."
       },
@@ -391,8 +392,8 @@ export const translations = {
       ],
       extraBullets: [
         "AWS Certified AI Practitioner — Amazon Web Services (Credencial oficial completada).",
+        "AWS Certified Cloud Practitioner — Amazon Web Services (Credencial oficial completada).",
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Acreditación oficial completada).",
-        "AWS Certified Cloud Practitioner — Amazon Web Services (En preparación / Próxima a certificar).",
         "Análisis de Datos con Power BI — Certificación completada (Udemy, 30 horas)."
       ]
     }
@@ -487,8 +488,8 @@ export const translations = {
           title: "AWS Certified Cloud Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-cloud-practitioner.png",
-          status: "in-progress",
-          statusLabel: "In progress"
+          status: "completed",
+          statusLabel: "Official Certification"
         }
       ]
     },
@@ -719,7 +720,7 @@ export const translations = {
         education: "Education and Certifications",
         extraCertifications: "Certifications"
       },
-      summaryParagraph: "Systems Engineer and Backend / Full Stack Developer with over 2 years of experience designing scalable, decoupled software architectures. Specialized in backend engineering with Java (Spring Boot, Hexagonal Architecture), .NET Core, and Python (Django), backed by modular frontend development (React, Next.js, Microfrontends). Proven experience in automated testing (JUnit 5, xUnit, Pytest), AI Agent orchestration with LangGraph, and modern AI-augmented developer workflows.",
+      summaryParagraph: "Systems Engineer and Backend / Full Stack Developer with over 2 years of experience designing scalable, decoupled software architectures. Specialized in backend engineering with Java (Spring Boot, Hexagonal Architecture), .NET Core, and Python (Django), backed by modular frontend development (React, Next.js, Microfrontends). Proven experience in automated testing (JUnit 5, xUnit, Pytest), MCP (Model Context Protocol) server development, and AI Agent orchestration with LangGraph.",
       experienceList: [
         {
           company: "TANNUA",
@@ -727,6 +728,7 @@ export const translations = {
           date: "Nov. 2025 — Present",
           bullets: [
             "Designed and implemented microservices using Hexagonal Architecture in Java (Spring Boot) and backend services in .NET Core (C#), utilizing JPA/Hibernate, Entity Framework Core, and direct SQL functions, ensuring code coverage with unit and integration testing via JUnit 5, Mockito, xUnit, and Moq.",
+            "Engineered Model Context Protocol (MCP) servers and integrations connecting core enterprise systems with AI clients (ChatGPT, Claude), enabling clients to configure, control, and automate business processes via natural language.",
             "Participated in the engineering of an advanced conversational AI Agent orchestrating state graphs with Python and LangGraph, integrating predictive bank receipt verification with Azure Document Intelligence (OCR).",
             "Implemented modular interfaces using Microfrontends, bidirectional real-time channels via WebSockets, and automated CI/CD pipelines with Docker on Azure DevOps."
           ]
@@ -769,11 +771,11 @@ export const translations = {
         front: "Frontend",
         frontVal: "React, Next.js, Microfrontends, Tailwind CSS, Flutter.",
         infra: "Cloud, AI & DevOps",
-        infraVal: "AWS (Certified AI Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
+        infraVal: "AWS (Certified AI & Cloud Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
         db: "Databases",
         dbVal: "PostgreSQL, MongoDB (NoSQL), MySQL, SQL Server, SQLite.",
         apis: "Tools & AI Tooling",
-        apisVal: "Antigravity, Cursor, Claude Code, Git, GitHub, Postman, Power BI, Salesforce Shield (Apex).",
+        apisVal: "MCP (Model Context Protocol), Antigravity, Cursor, Claude Code, Git, GitHub, Postman, Power BI, Salesforce Shield (Apex).",
         languages: "Languages",
         languagesVal: "Spanish (Native), English (B2 Upper Intermediate - Certified EF SET)."
       },
@@ -789,8 +791,8 @@ export const translations = {
       ],
       extraBullets: [
         "AWS Certified AI Practitioner — Amazon Web Services (Official credential completed).",
+        "AWS Certified Cloud Practitioner — Amazon Web Services (Official credential completed).",
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Official credential completed).",
-        "AWS Certified Cloud Practitioner — Amazon Web Services (In progress / Target certification).",
         "Data Analysis with Power BI — Completed Certification (Udemy, 30 hours)."
       ]
     }
