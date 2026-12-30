@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, ArrowDown, Github, Linkedin } from "lucide-react"
 import { useLanguage } from "@/context/LanguageContext"
+import HeroCredentials from "@/components/hero-credentials"
 
 const featuredProjects = [
   { nameKey: "hero.medieval", image: "/img/imagen4.webp", kind: "Django · SQLite", position: "left", href: "#project-medieval" },
@@ -28,9 +29,10 @@ export default function Hero() {
         </div>
         <div className="editorial-hero__socials hero-enter" style={{ "--d": "620ms" }}>
           <span>Tacna, {language === "es" ? "Perú" : "Peru"}</span><span className="editorial-hero__divider" />
-          <a href="https://github.com/JosePizarro1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={15} aria-hidden="true" />GitHub</a>
-          <a href="https://www.linkedin.com/in/jose-alfredo-pizarro-rabanal-56aaaa189/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={15} aria-hidden="true" />LinkedIn</a>
+          <a href="https://github.com/JosePizarro1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-pill" style={{ "--beam-d": "1500ms" }}><Github size={15} aria-hidden="true" />GitHub</a>
+          <a href="https://www.linkedin.com/in/jose-alfredo-pizarro-rabanal-56aaaa189/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-pill" style={{ "--beam-d": "1750ms" }}><Linkedin size={15} aria-hidden="true" />LinkedIn</a>
         </div>
+        <HeroCredentials />
       </div>
       <div className="editorial-showcase" aria-label={t("hero.featuredProjects")}>
         {featuredProjects.map(project => {
@@ -44,7 +46,7 @@ export default function Hero() {
           )
         })}
       </div>
-      <div className="editorial-hero__foot hero-enter" style={{ "--d": "1100ms" }}><span>{t("hero.focusAreas")}</span><a href="#about">{t("nav.about")}<ArrowDown size={14} aria-hidden="true" /></a></div>
+      <div className="editorial-hero__foot hero-enter" style={{ "--d": "1300ms" }}><span>{t("hero.focusAreas")}</span><a href="#about">{t("nav.about")}<ArrowDown size={14} aria-hidden="true" /></a></div>
     </section>
   )
 }

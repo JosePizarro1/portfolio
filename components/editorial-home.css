@@ -72,9 +72,9 @@
 .editorial-hero h1 .hero-line > span { display:inline-block; animation:hero-line-up 1s cubic-bezier(.22,1,.36,1) var(--d,0ms) both; }
 .hero-enter { animation:hero-fade-up .8s cubic-bezier(.22,1,.36,1) var(--d,0ms) both; }
 .hero-card { animation:hero-card-in 1.1s cubic-bezier(.22,1,.36,1) both; }
-.editorial-project--center.hero-card { animation-delay:650ms; }
-.editorial-project--left.hero-card { animation-name:hero-card-in-left; animation-delay:820ms; }
-.editorial-project--right.hero-card { animation-name:hero-card-in-right; animation-delay:820ms; }
+.editorial-project--center.hero-card { animation-delay:900ms; }
+.editorial-project--left.hero-card { animation-name:hero-card-in-left; animation-delay:1060ms; }
+.editorial-project--right.hero-card { animation-name:hero-card-in-right; animation-delay:1060ms; }
 @keyframes hero-line-up { from { translate:0 105%; } to { translate:0 0; } }
 @keyframes hero-fade-up { from { opacity:0; translate:0 14px; filter:blur(4px); } to { opacity:1; translate:0 0; filter:blur(0); } }
 @keyframes hero-card-in { from { opacity:0; translate:0 60px; } to { opacity:1; translate:0 0; } }
@@ -84,3 +84,58 @@
   .editorial-hero h1 .hero-line > span, .editorial-hero .hero-enter, .editorial-hero .hero-card { animation:hero-fade .3s ease both; }
 }
 @keyframes hero-fade { from { opacity:0; } to { opacity:1; } }
+
+/* Social links: a beam of light travels once around each pill after the
+   hero entrance, and again on hover. */
+@property --beam { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+.editorial-hero__socials a.social-pill { position:relative; isolation:isolate; padding:7px 13px; border:1px solid var(--ed-line); border-radius:999px; background:#0c0b0a; transition:color .25s ease,border-color .25s ease,background .25s ease; }
+.social-pill::before { content:""; position:absolute; inset:-1px; z-index:-1; border-radius:inherit; padding:1px; pointer-events:none;
+  background:conic-gradient(from var(--beam), transparent 0 70%, rgba(255,236,205,.15) 80%, rgba(255,243,224,.95) 90%, transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0; animation:beam-lap 1.8s cubic-bezier(.45,0,.2,1) var(--beam-d,1500ms) 1 both; }
+.social-pill::after { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s ease;
+  background:radial-gradient(120% 140% at 50% 120%, rgba(255,236,205,.12), transparent 60%); }
+@media (hover:hover) {
+  .editorial-hero__socials a.social-pill:hover { color:var(--ed-text); border-color:rgba(242,237,228,.26); }
+  .social-pill:hover::before { animation:beam-lap-hover 1.3s cubic-bezier(.45,0,.2,1) 0s 1 both; }
+  .social-pill:hover::after { opacity:1; }
+}
+@keyframes beam-lap { 0% { --beam:0deg; opacity:0; } 12% { opacity:1; } 82% { opacity:1; } 100% { --beam:360deg; opacity:0; } }
+@keyframes beam-lap-hover { 0% { --beam:0deg; opacity:0; } 12% { opacity:1; } 82% { opacity:1; } 100% { --beam:360deg; opacity:0; } }
+
+/* Featured credentials strip with holographic 3D chips. */
+.hero-credentials { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:22px auto 0; padding:0; list-style:none; perspective:700px; }
+.holo-chip-wrap { animation:hero-fade-up .8s cubic-bezier(.22,1,.36,1) var(--d,800ms) both; }
+.holo-chip { --mx:50%; --my:50%; --rx:0deg; --ry:0deg; position:relative; display:flex; align-items:center; gap:10px; padding:7px 14px 7px 8px; overflow:hidden; text-align:left;
+  border:1px solid rgba(242,237,228,.13); border-radius:14px; background:linear-gradient(145deg,#1b1a18,#0b0b0a);
+  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  transform:rotateX(var(--rx)) rotateY(var(--ry)); transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1), border-color .3s ease, box-shadow .3s ease; }
+.holo-chip__badge { width:34px; height:34px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.holo-chip__text { display:flex; flex-direction:column; line-height:1.25; }
+.holo-chip__issuer { font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#8f877b; }
+.holo-chip__label { font-size:12px; color:var(--ed-text); letter-spacing:-.01em; white-space:nowrap; }
+.holo-chip__arrow { color:#7d766b; transition:color .25s ease, translate .25s ease; }
+.holo-chip__foil { position:absolute; inset:0; pointer-events:none; opacity:0; mix-blend-mode:color-dodge; transition:opacity .35s ease;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.32), transparent 42%),
+    linear-gradient(115deg, transparent 15%, rgba(255,120,200,.22) 32%, rgba(120,200,255,.24) 50%, rgba(150,255,190,.2) 68%, transparent 85%);
+  background-size:100% 100%, 220% 220%; background-position:center, var(--mx) var(--my); }
+@media (hover:hover) {
+  .holo-chip:hover { transition:transform .12s ease-out, border-color .3s ease, box-shadow .3s ease; border-color:rgba(242,237,228,.3); box-shadow:0 16px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); }
+  .holo-chip:hover .holo-chip__foil { opacity:1; }
+  .holo-chip:hover .holo-chip__arrow { color:var(--ed-text); translate:2px -2px; }
+}
+.holo-chip:focus-visible { outline:2px solid #efe8dc; outline-offset:4px; }
+@media (max-width:640px) {
+  .hero-credentials { gap:8px; margin-top:20px; }
+  .holo-chip { padding:6px 11px 6px 6px; gap:8px; }
+  .holo-chip__badge { width:28px; height:28px; }
+  .holo-chip__label { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .social-pill::before, .social-pill:hover::before { animation:none; opacity:0; }
+  .editorial-hero .holo-chip-wrap { animation:hero-fade .3s ease both; }
+  .holo-chip, .holo-chip:hover { transform:none; transition:none; }
+}
