@@ -9,6 +9,7 @@ import Solutions from "@/components/solutions"
 import Projects from "@/components/projects"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
+import Dock from "@/components/dock"
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         <Projects />
         <Footer />
       </div>
+      <Dock />
     </main>
   )
 }

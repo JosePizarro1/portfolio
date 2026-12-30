@@ -2,6 +2,7 @@
 @import "../components/editorial-home.css";
 @import "../components/certifications.css";
 @import "../components/skill-icon.css";
+@import "../components/dock.css";
 
 @tailwind base;
 @tailwind components;
