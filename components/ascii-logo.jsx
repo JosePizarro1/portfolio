@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { LOGO_COLORS, LOGO_PATHS, LOGO_STROKE, LOGO_VIEWBOX } from "@/components/jp-logo"
+import { LOGO_COLORS, LOGO_PATH, LOGO_STROKE, LOGO_VIEWBOX } from "@/components/jp-logo"
 
 // Characters used to "write" the logo. Code-flavoured on purpose.
 const GLYPHS = "01{}[]<>/\\=+*#%&$JP;:"
@@ -80,10 +80,10 @@ export default function AsciiLogo() {
       m.translate((cols - LOGO_VIEWBOX * scaleX) / 2, (rows - LOGO_VIEWBOX * scaleY) / 2 - rows * (compact ? 0.12 : 0.04))
       m.scale(scaleX, scaleY)
       m.lineWidth = LOGO_STROKE
-      m.lineJoin = "miter"
+      m.lineJoin = "round"
+      m.lineCap = "round"
       m.strokeStyle = "#fff"
-      m.stroke(new Path2D(LOGO_PATHS.j))
-      m.stroke(new Path2D(LOGO_PATHS.p))
+      m.stroke(new Path2D(LOGO_PATH))
       const data = m.getImageData(0, 0, cols, rows).data
 
       cells = []

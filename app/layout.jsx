@@ -25,9 +25,6 @@ export const metadata = {
     locale: "es_PE",
     type: "website",
   },
-  icons: {
-    icon: "/flash.png", 
-  },
 }
 
 export default function RootLayout({ children }) {
