@@ -1,6 +1,6 @@
 'use client'
 
-import { Printer, Globe } from 'lucide-react'
+import { Printer, Globe, ExternalLink } from 'lucide-react'
 import { useEffect } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -249,11 +249,26 @@ export default function CVTemplate() {
               {t('cv.sections.extraCertifications')}:
             </h3>
             <ul className="list-disc list-outside ml-4 text-[11px] sm:text-xs text-gray-800 space-y-0.5">
-              {(t('cv.extraBullets') || []).map((bullet, index) => (
-                <li key={index}>
-                  <span className="text-gray-800">{bullet}</span>
-                </li>
-              ))}
+              {(t('cv.extraBullets') || []).map((bullet, index) => {
+                const item = typeof bullet === 'string' ? { text: bullet } : bullet
+                return (
+                  <li key={index}>
+                    <span className="text-gray-800">{item.text}</span>
+                    {item.url && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 ml-1 font-sans font-medium text-blue-900 hover:underline"
+                        aria-label={`${t('cv.verifyCredential')}: ${item.text}`}
+                      >
+                        <ExternalLink size={10} aria-hidden="true" />
+                        {t('cv.verifyCredential')}
+                      </a>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>

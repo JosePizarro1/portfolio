@@ -3,7 +3,7 @@
   background: #000;
 }
 .credentials-container {
-  max-width: 760px;
+  max-width: 920px;
   margin-inline: auto;
 }
 .credentials-header {
@@ -15,7 +15,7 @@
 }
 .credentials-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 4vw, 40px);
 }
 .credential-tile {
@@ -42,3 +42,28 @@
   text-align: center;
 }
 .credential-progress svg { flex-shrink: 0; }
+.credential-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.credential-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #aaa399;
+  font-size: 11px;
+  transition: color 200ms ease;
+}
+.credential-link:hover { transform: translateY(-4px); }
+.credential-link:hover .credential-verify { color: #f2ede4; }
+.credential-link:focus-visible { outline: 2px solid #efe8dc; outline-offset: 6px; }
+@media (max-width: 640px) {
+  .credentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credential-link, .credential-link:hover { transition: none; transform: none; }
+}

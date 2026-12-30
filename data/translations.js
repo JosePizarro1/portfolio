@@ -69,6 +69,16 @@ export const translations = {
       description: "Especialización continua y credenciales oficiales en Inteligencia Artificial, Cloud y Bases de Datos.",
       list: [
         {
+          id: "microsoft-fabric-data-engineer",
+          title: "Microsoft Certified: Fabric Data Engineer Associate (DP-700)",
+          issuer: "Microsoft",
+          badge: "/img/badges/microsoft-fabric-data-engineer.svg",
+          url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0",
+          verifyLabel: "Verificar credencial",
+          status: "completed",
+          statusLabel: "Certificado Oficial"
+        },
+        {
           id: "aws-ai-practitioner",
           title: "AWS Certified AI Practitioner",
           issuer: "Amazon Web Services",
@@ -321,6 +331,7 @@ export const translations = {
         education: "Educación y Certificaciones",
         extraCertifications: "Certificaciones"
       },
+      verifyCredential: "Verificar",
       summaryParagraph: "Ingeniero de Sistemas y Desarrollador Backend / Full Stack con más de 2 años de experiencia en arquitecturas escalables y desacopladas. Especializado en el ecosistema backend con Java (Spring Boot, Arquitectura Hexagonal), .NET Core y Python (Django), junto al desarrollo frontend modular (React, Next.js, Microfrontends). Experiencia probada en pruebas automatizadas (xUnit, Moq), desarrollo de servidores MCP (Model Context Protocol) y orquestación de Agentes de IA con LangGraph.",
       experienceList: [
         {
@@ -372,7 +383,7 @@ export const translations = {
         front: "Frontend",
         frontVal: "React, Next.js, Microfrontends, Tailwind CSS, Flutter.",
         infra: "Cloud, IA & DevOps",
-        infraVal: "AWS (Certified AI & Cloud Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
+        infraVal: "AWS (Certified AI & Cloud Practitioner), Microsoft Fabric (Certified Data Engineer Associate), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
         db: "Bases de Datos",
         dbVal: "PostgreSQL, MongoDB (NoSQL), MySQL, SQL Server, SQLite.",
         apis: "Herramientas & AI Tooling",
@@ -391,6 +402,7 @@ export const translations = {
         }
       ],
       extraBullets: [
+        { text: "Microsoft Certified: Fabric Data Engineer Associate (DP-700) — Microsoft (Credencial activa, 2026). ID: 87FAFC0E3869694F.", url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0" },
         "AWS Certified AI Practitioner — Amazon Web Services (Credencial oficial completada).",
         "AWS Certified Cloud Practitioner — Amazon Web Services (Credencial oficial completada).",
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Acreditación oficial completada).",
@@ -467,6 +479,16 @@ export const translations = {
       highlight: "Credentials",
       description: "Continuous learning and official credentials in Artificial Intelligence, Cloud, and Modern Databases.",
       list: [
+        {
+          id: "microsoft-fabric-data-engineer",
+          title: "Microsoft Certified: Fabric Data Engineer Associate (DP-700)",
+          issuer: "Microsoft",
+          badge: "/img/badges/microsoft-fabric-data-engineer.svg",
+          url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0",
+          verifyLabel: "Verify credential",
+          status: "completed",
+          statusLabel: "Official Certification"
+        },
         {
           id: "aws-ai-practitioner",
           title: "AWS Certified AI Practitioner",
@@ -720,6 +742,7 @@ export const translations = {
         education: "Education and Certifications",
         extraCertifications: "Certifications"
       },
+      verifyCredential: "Verify",
       summaryParagraph: "Systems Engineer and Backend / Full Stack Developer with over 2 years of experience designing scalable, decoupled software architectures. Specialized in backend engineering with Java (Spring Boot, Hexagonal Architecture), .NET Core, and Python (Django), backed by modular frontend development (React, Next.js, Microfrontends). Proven experience in automated testing (JUnit 5, xUnit, Pytest), MCP (Model Context Protocol) server development, and AI Agent orchestration with LangGraph.",
       experienceList: [
         {
@@ -771,7 +794,7 @@ export const translations = {
         front: "Frontend",
         frontVal: "React, Next.js, Microfrontends, Tailwind CSS, Flutter.",
         infra: "Cloud, AI & DevOps",
-        infraVal: "AWS (Certified AI & Cloud Practitioner), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
+        infraVal: "AWS (Certified AI & Cloud Practitioner), Microsoft Fabric (Certified Data Engineer Associate), LangGraph, Azure Document Intelligence, Azure DevOps, Docker, WebSockets, CI/CD.",
         db: "Databases",
         dbVal: "PostgreSQL, MongoDB (NoSQL), MySQL, SQL Server, SQLite.",
         apis: "Tools & AI Tooling",
@@ -790,6 +813,7 @@ export const translations = {
         }
       ],
       extraBullets: [
+        { text: "Microsoft Certified: Fabric Data Engineer Associate (DP-700) — Microsoft (Active credential, 2026). ID: 87FAFC0E3869694F.", url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0" },
         "AWS Certified AI Practitioner — Amazon Web Services (Official credential completed).",
         "AWS Certified Cloud Practitioner — Amazon Web Services (Official credential completed).",
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Official credential completed).",
