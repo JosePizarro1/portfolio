@@ -99,9 +99,12 @@ export default function Dock() {
   }, [reduced])
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.55)
+    // On phones/tablets the dock is the main navigation, so it is always shown.
+    const compact = window.matchMedia("(max-width: 1099px)")
+    const onScroll = () => setVisible(compact.matches || window.scrollY > window.innerHeight * 0.55)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
+    compact.addEventListener("change", onScroll)
 
     const sections = ITEMS.map(item => document.querySelector(item.href)).filter(Boolean)
     const io = new IntersectionObserver(
@@ -109,7 +112,7 @@ export default function Dock() {
       { rootMargin: "-45% 0px -50% 0px" },
     )
     sections.forEach(section => io.observe(section))
-    return () => { window.removeEventListener("scroll", onScroll); io.disconnect() }
+    return () => { window.removeEventListener("scroll", onScroll); compact.removeEventListener("change", onScroll); io.disconnect() }
   }, [])
 
   return (

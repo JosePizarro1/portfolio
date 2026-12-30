@@ -162,3 +162,14 @@
 @media (min-width:420px) and (max-width:640px) { .hero-credentials { justify-content:center; flex-wrap:wrap; overflow:visible; -webkit-mask-image:none; mask-image:none; } }
 /* Keep hero copy legible over the ASCII background. */
 .editorial-hero h1, .editorial-hero__description, .editorial-hero__eyebrow { text-shadow:0 0 18px #000, 0 0 6px #000, 0 0 2px #000; }
+
+/* Header without hamburger: dock handles navigation below 1100px. */
+@media (max-width:1099px) {
+  .editorial-nav .editorial-nav__actions { display:flex; gap:12px; }
+  .editorial-nav .editorial-cv { display:none; }
+}
+@media (max-width:640px) {
+  .editorial-nav .editorial-nav__contact { display:none; }
+  .editorial-wordmark__role { font-size:9px; }
+  .editorial-language button { min-width:36px; min-height:32px; font-size:11px; }
+}
