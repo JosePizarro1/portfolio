@@ -86,13 +86,12 @@ export default function About() {
             >
               <FileText size={18} /> {t("about.viewResume")}
             </Link>
-            <a
-              href="/pdf/CV_JOSE_PIZARRO.pdf"
-              download
+            <Link
+              href="/cv?download=1"
               className="editorial-button editorial-button--outline"
             >
               <FileText size={18} /> {t("about.downloadResume")}
-            </a>
+            </Link>
           </RevealItem>
         </RevealGroup>
       </div>

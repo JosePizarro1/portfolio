@@ -8,8 +8,24 @@ export default function CVTemplate() {
   const { language, toggleLanguage, t } = useLanguage()
 
   const handlePrint = () => {
+    // Browsers use the document title as the default PDF file name.
+    const previousTitle = document.title
+    document.title = 'CV_Jose_Pizarro'
+    window.addEventListener('afterprint', () => { document.title = previousTitle }, { once: true })
     window.print()
   }
+
+  // Opened from "Descargar CV" (/cv?download=1): open the save-as-PDF dialog
+  // once fonts and the profile photo are ready, then clean the URL.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('download') !== '1') return
+    window.history.replaceState(null, '', window.location.pathname)
+    const images = Array.from(document.images).map(img =>
+      img.complete ? null : new Promise(resolve => { img.onload = img.onerror = resolve })
+    )
+    Promise.all([document.fonts?.ready, ...images]).then(() => setTimeout(handlePrint, 300))
+  }, [])
 
   // To ensure the body gets white background when printing to PDF
   useEffect(() => {
