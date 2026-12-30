@@ -301,7 +301,16 @@ export const translations = {
       send: "Enviar Mensaje",
       sending: "Enviando...",
       success: "Mensaje enviado con éxito. Me pondré en contacto contigo pronto.",
-      error: "Hubo un error al enviar tu mensaje. Por favor, inténtalo de nuevo."
+      error: "Hubo un error al enviar tu mensaje. Por favor, inténtalo de nuevo.",
+      available: "Disponible para nuevos proyectos",
+      responseTime: "Respondo en menos de 24 h",
+      copy: "Copiar",
+      copied: "¡Copiado!",
+      write: "Escribir",
+      whatsapp: "WhatsApp",
+      localTime: "hora local",
+      formTitle: "Envíame un mensaje",
+      invalid: "Completa todos los campos con un correo válido."
     },
     footer: {
       description: "Un desarrollador fullstack apasionado por crear experiencias web hermosas y funcionales con tecnologías modernas.",
@@ -716,7 +725,16 @@ export const translations = {
       send: "Send Message",
       sending: "Sending...",
       success: "Message sent successfully. I'll get back to you soon.",
-      error: "There was an error sending your message. Please try again."
+      error: "There was an error sending your message. Please try again.",
+      available: "Available for new projects",
+      responseTime: "I reply within 24 h",
+      copy: "Copy",
+      copied: "Copied!",
+      write: "Write",
+      whatsapp: "WhatsApp",
+      localTime: "local time",
+      formTitle: "Send me a message",
+      invalid: "Please fill in every field with a valid email."
     },
     footer: {
       description: "A passionate fullstack developer creating beautiful and functional web experiences with modern technologies.",
