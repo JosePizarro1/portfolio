@@ -1,50 +1,28 @@
 "use client"
 
-import { useRef, useEffect, useState } from "react"
 import { FileText, Mail, MapPin, Gamepad2, Headphones, BookOpen, Dumbbell, Code2, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/context/LanguageContext"
 import Link from "next/link"
+import { RevealGroup, RevealItem } from "@/components/reveal"
 
 export default function About() {
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef(null)
   const { t, language } = useLanguage()
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.3 },
-    )
-
-    if (ref.current) observer.observe(ref.current)
-    return () => ref.current && observer.unobserve(ref.current)
-  }, [])
 
   return (
     <section id="about" className="ed-section relative">
       <div className="container mx-auto px-4 md:px-6">
-        <div
-          ref={ref}
-          className={`max-w-3xl mx-auto transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <div className="text-center mb-10">
+        <RevealGroup className="max-w-3xl mx-auto">
+          <RevealItem className="text-center mb-10">
             <h2 className="text-sm uppercase tracking-wider text-purple-500 mb-2">{t("about.title")}</h2>
             <h3 className="ed-heading mb-6">
               {t("about.subtitle")}
             </h3>
-          </div>
+          </RevealItem>
 
-          <p className="text-gray-300 mb-8 text-lg leading-relaxed text-center">
+          <RevealItem as="p" className="text-gray-300 mb-8 text-lg leading-relaxed text-center">
             {t("about.description")}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10 max-w-xl mx-auto">
+          </RevealItem>
+          <RevealItem className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10 max-w-xl mx-auto">
             <div className="flex items-center gap-3 bg-gray-800 p-4 rounded-lg">
               <MapPin className="text-purple-500" size={24} />
               <span className="text-gray-300">{t("about.location")}</span>
@@ -53,10 +31,10 @@ export default function About() {
               <Mail className="text-purple-500 shrink-0" size={24} />
               <a className="ed-about-email" href="mailto:josepizarroarca@gmail.com">josepizarroarca@gmail.com</a>
             </div>
-          </div>
+          </RevealItem>
 
           {/* Hobbies & Interests */}
-          <div className="mb-12 mt-12">
+          <RevealItem className="mb-12 mt-12">
             <h4 className="text-center text-xs uppercase tracking-wider ed-about-label font-semibold mb-6">
               {language === "es" ? "Intereses y Pasatiempos" : "Interests & Hobbies"}
             </h4>
@@ -99,9 +77,9 @@ export default function About() {
                 )
               })}
             </div>
-          </div>
+          </RevealItem>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-center">
+          <RevealItem className="flex flex-wrap items-center justify-center gap-4 text-center">
             <Link
               href="/cv"
               className="editorial-button"
@@ -115,8 +93,8 @@ export default function About() {
             >
               <FileText size={18} /> {t("about.downloadResume")}
             </a>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   )

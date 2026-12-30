@@ -16,14 +16,17 @@ export default function Hero() {
   return (
     <section id="home" className="editorial-hero" aria-labelledby="hero-title">
       <div className="editorial-hero__copy">
-        <p className="editorial-hero__eyebrow"><span />Jose Pizarro <span className="editorial-hero__slash">/</span> FullStack Developer</p>
-        <h1 id="hero-title">{t("hero.headlineFirst")}<br /><span>{t("hero.headlineSecond")}</span></h1>
-        <p className="editorial-hero__description">{t("hero.editorialDescription")}</p>
-        <div className="editorial-hero__actions">
+        <p className="editorial-hero__eyebrow hero-enter" style={{ "--d": "0ms" }}><span />Jose Pizarro <span className="editorial-hero__slash">/</span> FullStack Developer</p>
+        <h1 id="hero-title">
+          <span className="hero-line"><span style={{ "--d": "120ms" }}>{t("hero.headlineFirst")}</span></span>
+          <span className="hero-line hero-line--muted"><span style={{ "--d": "220ms" }}>{t("hero.headlineSecond")}</span></span>
+        </h1>
+        <p className="editorial-hero__description hero-enter" style={{ "--d": "420ms" }}>{t("hero.editorialDescription")}</p>
+        <div className="editorial-hero__actions hero-enter" style={{ "--d": "520ms" }}>
           <Link href="#projects" className="editorial-button">{t("hero.viewProjects")}<ArrowUpRight size={17} aria-hidden="true" /></Link>
           <Link href="#contact" className="editorial-button editorial-button--outline">{t("hero.contactMe")}</Link>
         </div>
-        <div className="editorial-hero__socials">
+        <div className="editorial-hero__socials hero-enter" style={{ "--d": "620ms" }}>
           <span>Tacna, {language === "es" ? "Perú" : "Peru"}</span><span className="editorial-hero__divider" />
           <a href="https://github.com/JosePizarro1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={15} aria-hidden="true" />GitHub</a>
           <a href="https://www.linkedin.com/in/jose-alfredo-pizarro-rabanal-56aaaa189/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={15} aria-hidden="true" />LinkedIn</a>
@@ -33,7 +36,7 @@ export default function Hero() {
         {featuredProjects.map(project => {
           const name = project.nameKey ? t(project.nameKey) : project.position === "right" ? t("hero.reservations") : project.name
           return (
-            <Link href={project.href || "#projects"} key={project.position} className={`editorial-project editorial-project--${project.position}`} aria-label={`${t("hero.viewProjects")}: ${name}`}>
+            <Link href={project.href || "#projects"} key={project.position} className={`editorial-project editorial-project--${project.position} hero-card`} aria-label={`${t("hero.viewProjects")}: ${name}`}>
               <div className="editorial-project__bar"><span className="editorial-window-dots"><i /><i /><i /></span><span>{name}</span><ArrowUpRight size={12} aria-hidden="true" /></div>
               <div className="editorial-project__screen"><Image src={project.image} alt="" fill unoptimized sizes="(max-width: 640px) 90vw, 540px" priority={project.position === "center"} /></div>
               <div className="editorial-project__caption"><span>{project.kind}</span><span>{t("hero.realProject")}</span></div>
@@ -41,7 +44,7 @@ export default function Hero() {
           )
         })}
       </div>
-      <div className="editorial-hero__foot"><span>{t("hero.focusAreas")}</span><a href="#about">{t("nav.about")}<ArrowDown size={14} aria-hidden="true" /></a></div>
+      <div className="editorial-hero__foot hero-enter" style={{ "--d": "1100ms" }}><span>{t("hero.focusAreas")}</span><a href="#about">{t("nav.about")}<ArrowDown size={14} aria-hidden="true" /></a></div>
     </section>
   )
 }

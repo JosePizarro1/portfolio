@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Send, Mail, Phone, MapPin } from "lucide-react";
 import emailjs from "@emailjs/browser"
 import { useLanguage } from "@/context/LanguageContext"
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
 
 export default function Contact() {
   const [isSending, setIsSending] = useState(false)
@@ -46,7 +47,7 @@ export default function Contact() {
   return (
     <section id="contact" className="ed-section relative">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="ed-heading mb-4">
             {t("contact.title")}{" "}
             <span className="ed-heading-accent">
@@ -56,11 +57,11 @@ export default function Contact() {
           <p className="text-gray-400 max-w-2xl mx-auto">
             {t("contact.description")}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <RevealGroup stagger={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Contact Information */}
-          <div>
+          <RevealItem>
             <h3 className="text-xl font-semibold mb-6">{t("contact.infoTitle")}</h3>
 
             <div className="space-y-6">
@@ -142,10 +143,10 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </RevealItem>
 
           {/* Contact Form */}
-          <div>
+          <RevealItem>
             <form className="space-y-6" onSubmit={handleSubmit} noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -230,8 +231,8 @@ export default function Contact() {
                 </p>
               )}
             </form>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   );

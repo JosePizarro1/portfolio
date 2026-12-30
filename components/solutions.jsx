@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import * as Dialog from "@radix-ui/react-dialog"
 import { useLanguage } from "@/context/LanguageContext"
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
 import { ChevronRight, X, Cpu, Layers } from "lucide-react"
 import { SiSalesforce, SiSlack, SiMeta, SiLooker } from "react-icons/si"
 
@@ -213,17 +214,17 @@ export default function Solutions() {
     return (
         <section id="solutions" className="ed-section" aria-labelledby="solutions-title">
             <div className="container">
-                <header className="ed-intro ed-intro--split">
+                <Reveal as="header" className="ed-intro ed-intro--split">
                     <h2 id="solutions-title" className="ed-heading">
                         {t("solutions.title")} {t("solutions.highlight")}
                     </h2>
                     <p>{t("solutions.description")}</p>
-                </header>
-                <div className="ed-solution-list">
+                </Reveal>
+                <RevealGroup className="ed-solution-list">
                     {solutionsList.map(solution => {
                         const Icon = ICON_MAP[solution.id] || Cpu
                         return (
-                            <article key={solution.id} className="ed-solution-case">
+                            <RevealItem as="article" key={solution.id} className="ed-solution-case">
                                 <div className="ed-solution-mark"><Icon size={26} aria-hidden="true" /></div>
                                 <div className="ed-solution-copy">
                                     <p className="ed-solution-category">{solution.subtitle}</p>
@@ -242,10 +243,10 @@ export default function Solutions() {
                                         {t("solutions.viewFlow")} <ChevronRight size={16} aria-hidden="true" />
                                     </button>
                                 </div>
-                            </article>
+                            </RevealItem>
                         )
                     })}
-                </div>
+                </RevealGroup>
             </div>
 
             <Dialog.Root open={Boolean(selectedSolution)} onOpenChange={open => { if (!open) setSelectedSolution(null) }}>

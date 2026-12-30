@@ -1,39 +1,13 @@
 "use client"
 
-import { useRef, useEffect, useState } from "react"
 import { mcpTools } from "@/components/agent-icons"
 import SkillIcon, { coreSkills } from "@/components/skill-icon"
 import { technologies } from "@/components/technology-icons"
 import { useLanguage } from "@/context/LanguageContext"
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
 
 export default function Skills() {
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef(null)
   const { t } = useLanguage()
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      {
-        threshold: 0.2,
-      },
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current)
-      }
-    }
-  }, [])
 
   const skills = coreSkills
 
@@ -42,7 +16,7 @@ export default function Skills() {
   return (
     <section id="skills" className="ed-section relative">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="ed-heading mb-4">
             {t("skills.title")}{" "}
             <span className="ed-heading-accent">{t("skills.highlight")}</span>
@@ -50,16 +24,11 @@ export default function Skills() {
           <p className="text-gray-400 max-w-2xl mx-auto">
             {t("skills.description")}
           </p>
-        </div>
+        </Reveal>
 
-        <div
-          ref={ref}
-          className={`grid grid-cols-1 gap-12 transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
+        <RevealGroup stagger={0.12} className="grid grid-cols-1 gap-12">
           {/* Core Skills with icons */}
-          <div>
+          <RevealItem>
             <h3 className="text-xl font-semibold mb-8 text-center">{t("skills.core")}</h3>
             <div className="core-skills-grid">
               {skills.map((skill) => (
@@ -74,10 +43,10 @@ export default function Skills() {
                 </div>
               ))}
             </div>
-          </div>
+          </RevealItem>
 
           {/* AI Agents & MCP Ecosystem Carousel (Framer Style) */}
-          <div className="mt-4 pt-6 border-t border-gray-800/60">
+          <RevealItem className="mt-4 pt-6 border-t border-gray-800/60">
             <div className="text-center mb-6">
               <span className="text-[11px] uppercase tracking-wider text-purple-400 font-bold px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full inline-block mb-2">
                 Ecosistema MCP & Agentes
@@ -109,10 +78,10 @@ export default function Skills() {
                 ))}
               </div>
             </div>
-          </div>
+          </RevealItem>
 
           {/* Other technologies */}
-          <div className="mt-8">
+          <RevealItem className="mt-8">
             <h3 className="text-xl font-semibold mb-8 text-center">{t("skills.tools")}</h3>
             <div className="core-skills-grid">
               {technologies.map((tech) => (
@@ -127,8 +96,8 @@ export default function Skills() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   )
