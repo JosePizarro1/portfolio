@@ -83,6 +83,8 @@ export const translations = {
           title: "AWS Certified AI Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-ai-practitioner.webp",
+          url: "https://www.credly.com/badges/a1ef4eff-c07f-4b17-af75-a416920f300b/public_url",
+          verifyLabel: "Verificar credencial",
           status: "completed",
           statusLabel: "Certificado Oficial"
         },
@@ -99,6 +101,8 @@ export const translations = {
           title: "AWS Certified Cloud Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-cloud-practitioner.png",
+          url: "https://www.credly.com/badges/9d197387-bc7e-41f4-9f08-e9442889ee17/public_url",
+          verifyLabel: "Verificar credencial",
           status: "completed",
           statusLabel: "Certificado Oficial"
         }
@@ -403,8 +407,8 @@ export const translations = {
       ],
       extraBullets: [
         { text: "Microsoft Certified: Fabric Data Engineer Associate (DP-700) — Microsoft (Credencial activa, 2026). ID: 87FAFC0E3869694F.", url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0" },
-        "AWS Certified AI Practitioner — Amazon Web Services (Credencial oficial completada).",
-        "AWS Certified Cloud Practitioner — Amazon Web Services (Credencial oficial completada).",
+        { text: "AWS Certified AI Practitioner — Amazon Web Services (Credencial oficial completada).", url: "https://www.credly.com/badges/a1ef4eff-c07f-4b17-af75-a416920f300b/public_url" },
+        { text: "AWS Certified Cloud Practitioner — Amazon Web Services (Credencial oficial completada).", url: "https://www.credly.com/badges/9d197387-bc7e-41f4-9f08-e9442889ee17/public_url" },
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Acreditación oficial completada).",
         "Análisis de Datos con Power BI — Certificación completada (Udemy, 30 horas)."
       ]
@@ -494,6 +498,8 @@ export const translations = {
           title: "AWS Certified AI Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-ai-practitioner.webp",
+          url: "https://www.credly.com/badges/a1ef4eff-c07f-4b17-af75-a416920f300b/public_url",
+          verifyLabel: "Verify credential",
           status: "completed",
           statusLabel: "Official Certification"
         },
@@ -510,6 +516,8 @@ export const translations = {
           title: "AWS Certified Cloud Practitioner",
           issuer: "Amazon Web Services",
           badge: "/img/badges/aws-cloud-practitioner.png",
+          url: "https://www.credly.com/badges/9d197387-bc7e-41f4-9f08-e9442889ee17/public_url",
+          verifyLabel: "Verify credential",
           status: "completed",
           statusLabel: "Official Certification"
         }
@@ -814,8 +822,8 @@ export const translations = {
       ],
       extraBullets: [
         { text: "Microsoft Certified: Fabric Data Engineer Associate (DP-700) — Microsoft (Active credential, 2026). ID: 87FAFC0E3869694F.", url: "https://learn.microsoft.com/api/credentials/share/es-es/JosPizarro-9954/87FAFC0E3869694F?sharingId=CE20A0B4BBC4FDD0" },
-        "AWS Certified AI Practitioner — Amazon Web Services (Official credential completed).",
-        "AWS Certified Cloud Practitioner — Amazon Web Services (Official credential completed).",
+        { text: "AWS Certified AI Practitioner — Amazon Web Services (Official credential completed).", url: "https://www.credly.com/badges/a1ef4eff-c07f-4b17-af75-a416920f300b/public_url" },
+        { text: "AWS Certified Cloud Practitioner — Amazon Web Services (Official credential completed).", url: "https://www.credly.com/badges/9d197387-bc7e-41f4-9f08-e9442889ee17/public_url" },
         "MongoDB Overview: Core Concepts and Architecture — MongoDB (Official credential completed).",
         "Data Analysis with Power BI — Completed Certification (Udemy, 30 hours)."
       ]
