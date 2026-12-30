@@ -5,8 +5,9 @@ import { LOGO_COLORS, LOGO_PATHS, LOGO_STROKE, LOGO_VIEWBOX } from "@/components
 
 // Characters used to "write" the logo. Code-flavoured on purpose.
 const GLYPHS = "01{}[]<>/\\=+*#%&$JP;:"
-const CELL_W = 11
-const CELL_H = 16
+// Cell size in px; smaller on phones so the logo keeps enough resolution.
+let CELL_W = 11
+let CELL_H = 16
 const FPS = 24
 const CURSOR_RADIUS = 110
 
@@ -56,6 +57,11 @@ export default function AsciiLogo() {
       const rect = canvas.getBoundingClientRect()
       width = rect.width
       height = rect.height
+      const compact = width < 640
+      CELL_W = compact ? 7 : 11
+      CELL_H = compact ? 11 : 16
+      // The canvas can momentarily measure 0x0 (route change, hidden parent).
+      if (width < CELL_W || height < CELL_H) { cells = []; return false }
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -64,14 +70,14 @@ export default function AsciiLogo() {
       rows = Math.ceil(height / CELL_H)
 
       // Rasterise the logo once into a low-res mask: one pixel per cell.
-      const size = Math.min(rows * 0.92, cols * 0.55 * (CELL_W / CELL_H))
+      const size = Math.min(rows * (compact ? 0.62 : 0.92), cols * (compact ? 0.86 : 0.55) * (CELL_W / CELL_H))
       const mask = document.createElement("canvas")
       mask.width = cols
       mask.height = rows
       const m = mask.getContext("2d")
       const scaleX = (size * (CELL_H / CELL_W)) / LOGO_VIEWBOX
       const scaleY = size / LOGO_VIEWBOX
-      m.translate((cols - LOGO_VIEWBOX * scaleX) / 2, (rows - LOGO_VIEWBOX * scaleY) / 2 - rows * 0.04)
+      m.translate((cols - LOGO_VIEWBOX * scaleX) / 2, (rows - LOGO_VIEWBOX * scaleY) / 2 - rows * (compact ? 0.12 : 0.04))
       m.scale(scaleX, scaleY)
       m.lineWidth = LOGO_STROKE
       m.lineJoin = "miter"
@@ -88,20 +94,22 @@ export default function AsciiLogo() {
           const dx = (c / cols - 0.5) * 2
           const dy = (r / rows - 0.45) * 2
           const falloff = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy))
-          if (!inLogo && Math.random() > 0.11 * falloff) continue
+          if (!inLogo && Math.random() > (compact ? 0.06 : 0.11) * falloff) continue
           cells.push({
             x: c * CELL_W,
             y: r * CELL_H + CELL_H * 0.8,
             inLogo,
             glyph: randomGlyph(),
             color: inLogo ? gradientAt(c / cols * 1.6 - 0.3) : [150, 140, 125],
-            base: inLogo ? 0.34 : 0.05 + falloff * 0.1,
+            base: inLogo ? (compact ? 0.26 : 0.34) : 0.05 + falloff * 0.1,
           })
         }
       }
+      return true
     }
 
     const draw = now => {
+      if (!cells.length) return
       const time = (now - start) / 1000
       ctx.clearRect(0, 0, width, height)
       ctx.font = `500 ${CELL_H * 0.78}px ui-monospace, SFMono-Regular, Menlo, monospace`

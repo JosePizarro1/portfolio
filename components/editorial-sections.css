@@ -233,3 +233,29 @@
   .ed-pipeline__pulse, .ed-pipeline__node, .ed-pipeline__dot, .ed-stack-card__live i { animation: none; }
   .ed-pipeline__node { opacity: 1; }
 }
+
+/* Mobile refinements. */
+.ed-stack-card__index { white-space: nowrap; }
+@media (max-width: 760px) {
+  .ed-stack-card__head { gap: 10px; margin-bottom: 14px; }
+  .ed-stack-card .ed-solution-mark { width: 38px; height: 38px; border-radius: 10px; }
+  .ed-stack-card .ed-solution-category { font-size: 9px; line-height: 1.4; }
+  .ed-stack-card h3 { font-size: 22px; }
+  .ed-stack-card__compare { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .ed-stack-card__compare > div { padding: 12px; border-radius: 12px; }
+  .ed-stack-card__compare li { font-size: 12px; line-height: 1.55; padding-left: 11px; }
+  .ed-stack-card__compare li + li { margin-top: 3px; }
+  .ed-stack-card__foot { padding-top: 18px; }
+  .ed-stack-card__foot .ed-case-button { width: 100%; justify-content: center; }
+  .ed-stack-card__visual { border-radius: 14px; }
+  .ed-pipeline { gap: 16px; padding: 18px 14px; }
+  .ed-pipeline__rail { left: 25px; top: 28px; bottom: 28px; }
+  .ed-pipeline__text { font-size: 12px; }
+  .ed-intro--split { gap: 12px; }
+  #about p.text-lg { font-size: 16px; line-height: 1.7; }
+  .credentials-section .credential-badge { width: min(100%, 120px); }
+  .credentials-grid { align-items: start; }
+}
+@media (max-width: 359px) {
+  .ed-stack-card__compare { grid-template-columns: 1fr; }
+}

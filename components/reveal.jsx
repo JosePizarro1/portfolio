@@ -5,7 +5,9 @@ import { motion, useReducedMotion } from "framer-motion"
 // Shared easing for every entrance: fast start, long soft landing.
 export const EASE_OUT = [0.22, 1, 0.36, 1]
 
-const VIEWPORT = { once: true, amount: 0.2, margin: "0px 0px -8% 0px" }
+// "some" (any pixel visible) instead of a ratio: sections that are taller than
+// the viewport on mobile would otherwise never reach the threshold.
+const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -12% 0px" }
 
 function getVariants(reduced, y) {
   return {

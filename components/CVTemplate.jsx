@@ -57,9 +57,9 @@ export default function CVTemplate() {
   return (
     <div className="flex flex-col items-center w-full">
       {/* Top action toolbar (hidden on print) */}
-      <div className="w-full max-w-[850px] flex justify-between items-center mb-5 print:hidden">
+      <div className="w-full max-w-[850px] flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-5 print:hidden">
         <div>
-          <h2 className="text-2xl font-bold text-white">{t('cv.title')}</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-white">{t('cv.title')}</h2>
           <p className="text-zinc-400 text-xs">{t('cv.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
@@ -83,7 +83,7 @@ export default function CVTemplate() {
 
       {/* CV Paper Component - Strict 1-Page Oxford Style */}
       <div
-        className="w-full max-w-[850px] bg-white text-black p-8 sm:p-10 shadow-2xl rounded-sm font-serif border border-gray-200 print:border-none print:shadow-none print:p-0 print:m-0 print:min-h-0"
+        className="w-full max-w-[850px] bg-white text-black p-5 sm:p-10 shadow-2xl rounded-sm font-serif border border-gray-200 print:border-none print:shadow-none print:p-0 print:m-0 print:min-h-0"
       >
         {/* Header with Photo & Clear Info */}
         <div className="flex items-start justify-between gap-5 mb-2.5 print:mb-2 border-b-2 border-black pb-2.5 print:pb-1.5">
@@ -151,7 +151,7 @@ export default function CVTemplate() {
             {t('cv.sections.summary')}
           </h2>
           <p
-            className="text-xs text-justify leading-relaxed text-gray-800"
+            className="text-xs sm:text-justify leading-relaxed text-gray-800"
             dangerouslySetInnerHTML={{ __html: t('cv.summaryParagraph') }}
           />
         </div>
@@ -179,7 +179,7 @@ export default function CVTemplate() {
                 {(exp.bullets || []).map((bullet, bulletIdx) => (
                   <li
                     key={bulletIdx}
-                    className="text-justify"
+                    className="sm:text-justify"
                     dangerouslySetInnerHTML={{ __html: bullet }}
                   />
                 ))}
