@@ -42,7 +42,7 @@ export default function Hero() {
           return (
             <Link href={project.href || "#projects"} key={project.position} className={`editorial-project editorial-project--${project.position} hero-card`} aria-label={`${t("hero.viewProjects")}: ${name}`}>
               <div className="editorial-project__bar"><span className="editorial-window-dots"><i /><i /><i /></span><span>{name}</span><ArrowUpRight size={12} aria-hidden="true" /></div>
-              <div className="editorial-project__screen"><Image src={project.image} alt="" fill unoptimized sizes="(max-width: 640px) 90vw, 540px" priority={project.position === "center"} /></div>
+              <div className="editorial-project__screen"><Image src={project.image} alt="" fill sizes="(max-width: 640px) 90vw, 540px" priority={project.position === "center"} /></div>
               <div className="editorial-project__caption"><span>{project.kind}</span><span>{t("hero.realProject")}</span></div>
             </Link>
           )
