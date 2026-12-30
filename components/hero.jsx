@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowUpRight, ArrowDown, Github, Linkedin } from "lucide-react"
 import { useLanguage } from "@/context/LanguageContext"
 import HeroCredentials from "@/components/hero-credentials"
+import AsciiLogo from "@/components/ascii-logo"
 
 const featuredProjects = [
   { nameKey: "hero.medieval", image: "/img/imagen4.webp", kind: "Django · SQLite", position: "left", href: "#project-medieval" },
@@ -16,6 +17,7 @@ export default function Hero() {
   const { t, language } = useLanguage()
   return (
     <section id="home" className="editorial-hero" aria-labelledby="hero-title">
+      <AsciiLogo />
       <div className="editorial-hero__copy">
         <p className="editorial-hero__eyebrow hero-enter" style={{ "--d": "0ms" }}><span />Jose Pizarro <span className="editorial-hero__slash">/</span> FullStack Developer</p>
         <h1 id="hero-title">
@@ -28,7 +30,7 @@ export default function Hero() {
           <Link href="#contact" className="editorial-button editorial-button--outline">{t("hero.contactMe")}</Link>
         </div>
         <div className="editorial-hero__socials hero-enter" style={{ "--d": "620ms" }}>
-          <span>Tacna, {language === "es" ? "Perú" : "Peru"}</span><span className="editorial-hero__divider" />
+          <span>Lima / Tacna, {language === "es" ? "Perú" : "Peru"}</span><span className="editorial-hero__divider" />
           <a href="https://github.com/JosePizarro1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-pill" style={{ "--beam-d": "1500ms" }}><Github size={15} aria-hidden="true" />GitHub</a>
           <a href="https://www.linkedin.com/in/jose-alfredo-pizarro-rabanal-56aaaa189/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-pill" style={{ "--beam-d": "1750ms" }}><Linkedin size={15} aria-hidden="true" />LinkedIn</a>
         </div>

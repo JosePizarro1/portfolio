@@ -139,3 +139,14 @@
   .editorial-hero .holo-chip-wrap { animation:hero-fade .3s ease both; }
   .holo-chip, .holo-chip:hover { transform:none; transition:none; }
 }
+
+/* Navbar monogram now holds the SVG logo. */
+.editorial-wordmark__monogram { display:inline-flex; align-items:center; justify-content:center; padding:6px; line-height:0; }
+
+/* ASCII JP logo behind the hero copy. */
+.ascii-logo { position:absolute; z-index:0; top:70px; left:0; width:100%; height:min(720px, 92vh); pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 46%, #000 35%, transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 72% at 50% 46%, #000 35%, transparent 100%);
+  animation:hero-fade 1.8s ease .15s both; }
+.editorial-showcase { z-index:1; }
+@media (max-width:640px) { .ascii-logo { top:60px; height:560px; opacity:.7; } }

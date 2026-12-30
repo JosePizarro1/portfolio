@@ -39,7 +39,7 @@ export const translations = {
       title: "Sobre Mí",
       subtitle: "Desarrollador FullStack apasionado por crear hermosas soluciones y agentes de IA",
       description: "Desarrollador apasionado por crear aplicaciones web responsivas, accesibles y de alto rendimiento. Con una base sólida en tecnologías frontend y backend, actualmente exploro el camino que mejor se alinea con mis objetivos a largo plazo, ya sea profundizar en la arquitectura del backend o perfeccionar mi desarrollo frontend.",
-      location: "Tacna, Perú",
+      location: "Lima / Tacna, Perú",
       viewResume: "Ver CV",
       downloadResume: "Descargar CV (PDF)",
       hobbies: {
@@ -288,7 +288,7 @@ export const translations = {
       email: "Correo Electrónico",
       phone: "Teléfono",
       locationLabel: "Ubicación",
-      locationValue: "Tacna, Perú",
+      locationValue: "Lima / Tacna, Perú",
       followMe: "Sígueme",
       formName: "Tu Nombre",
       formEmail: "Tu Correo",
@@ -326,7 +326,7 @@ export const translations = {
       title: "Mi Curriculum Vitae",
       subtitle: "Formato optimizado ATS (Estilo Oxford)",
       printButton: "Imprimir / Descargar PDF",
-      location: "Tacna, Perú",
+      location: "Lima / Tacna, Perú",
       subtitleRole: "Software Engineer / Backend & AI Developer",
       sections: {
         summary: "Resumen Profesional",
@@ -454,7 +454,7 @@ export const translations = {
       title: "About Me",
       subtitle: "FullStack Developer passionate about creating beautiful solutions and AI agents",
       description: "Developer passionate about building responsive, accessible, and performant web applications. With a solid foundation in both frontend and backend technologies, I’m currently exploring the path that best aligns with my long-term goals, whether it's diving deeper into backend architecture or refining my frontend craft.",
-      location: "Tacna, Peru",
+      location: "Lima / Tacna, Peru",
       viewResume: "View CV",
       downloadResume: "Download Resume (PDF)",
       hobbies: {
@@ -703,7 +703,7 @@ export const translations = {
       email: "Email",
       phone: "Phone",
       locationLabel: "Location",
-      locationValue: "Tacna, Peru",
+      locationValue: "Lima / Tacna, Peru",
       followMe: "Follow Me",
       formName: "Your Name",
       formEmail: "Your Email",
@@ -741,7 +741,7 @@ export const translations = {
       title: "My Curriculum Vitae",
       subtitle: "ATS Optimized Format (Oxford Style)",
       printButton: "Print / Download PDF",
-      location: "Tacna, Peru",
+      location: "Lima / Tacna, Peru",
       subtitleRole: "Software Engineer / Backend & AI Developer",
       sections: {
         summary: "Professional Summary",
